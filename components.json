@@ -2,7 +2,7 @@
   {
     "id": "core-api",
     "name": "Core API",
-    "description": "Validate, sign, confirm and transmit invoices (einvoice1.nrs.gov.ng)",
+    "description": "Validate, sign, confirm and transmit e-invoices",
     "slow_ms": 5000,
     "probes": [
       {
@@ -14,12 +14,13 @@
         "url": "https://einvoice1.nrs.gov.ng/api/v1/invoice/resources/currencies",
         "expect_status": 200
       }
-    ]
+    ],
+    "impact": "Invoice validation, signing, confirmation and transmission may fail or time out. Keep invoices queued in your ERP or access point and resubmit when service returns; do not issue duplicates."
   },
   {
     "id": "platform-api",
     "name": "Login, OTP and enablement",
-    "description": "Taxpayer accounts, sign-in and enablement (api.firsmbs.com)",
+    "description": "Taxpayer accounts, sign-in, OTP and enablement",
     "slow_ms": 5000,
     "probes": [
       {
@@ -27,7 +28,8 @@
         "expect_status": 200,
         "expect_json_code": 200
       }
-    ]
+    ],
+    "impact": "Signing in, OTP delivery, enablement and account changes on the portal may fail. Invoices already being sent through the API are not affected."
   },
   {
     "id": "taxid-verification",
@@ -40,12 +42,13 @@
         "expect_status": 200,
         "expect_json_code": 200
       }
-    ]
+    ],
+    "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Try again in a few minutes."
   },
   {
     "id": "portal",
     "name": "Taxpayer portal",
-    "description": "einvoice.nrs.gov.ng website",
+    "description": "The e-invoicing website and taxpayer portal",
     "slow_ms": 6000,
     "probes": [
       {
@@ -53,18 +56,20 @@
         "expect_status": 200,
         "expect_body": "id=\"root\""
       }
-    ]
+    ],
+    "impact": "The website and taxpayer portal may not load. API integrations that send invoices directly are not affected."
   },
   {
     "id": "sandbox",
     "name": "Sandbox API",
-    "description": "Integration testing environment (sandbox.einvoice.nrs.gov.ng)",
+    "description": "Integration testing environment for developers",
     "slow_ms": 5000,
     "probes": [
       {
         "url": "https://sandbox.einvoice.nrs.gov.ng/api/v1/invoice/resources/currencies",
         "expect_status": 200
       }
-    ]
+    ],
+    "impact": "Integration testing is unavailable. Production e-invoicing is not affected."
   }
 ]

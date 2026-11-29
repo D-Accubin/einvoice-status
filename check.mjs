@@ -100,7 +100,14 @@ function summarizeDays(hist, now) {
     const total = d.ok + d.degraded + d.outage;
     const uptime = total ? ((d.ok + d.degraded) / total) * 100 : null;
     const status = d.outage >= OUTAGE_AFTER ? 'outage' : d.degraded + d.outage > 0 ? 'degraded' : 'operational';
-    days.push({ date, status, uptime: uptime === null ? null : Math.round(uptime * 100) / 100, checks: total });
+    days.push({
+      date,
+      status,
+      uptime: uptime === null ? null : Math.round(uptime * 100) / 100,
+      checks: total,
+      avg_ms: d.lat_n ? Math.round(d.lat_sum / d.lat_n) : null,
+      ...(d.source ? { source: d.source } : {}),
+    });
   }
   return days;
 }
@@ -117,11 +124,34 @@ function uptimeOver(hist, now, nDays) {
   return total ? Math.round((up / total) * 10000) / 100 : null;
 }
 
+const RECENT_MS = 24 * 60 * 60 * 1000;
+const CODE = { operational: 0, degraded: 1, outage: 2 };
+const median = (xs) => {
+  if (!xs.length) return null;
+  const a = [...xs].sort((x, y) => x - y);
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
+};
+
+// "Usual" response time: median of the previous 7 days' daily averages; until there
+// are 3 such days, the median of the last 24 hours of checks (excluding the latest).
+function typicalLatency(h, recent, now) {
+  const daily = [];
+  for (let i = 1; i <= 7; i++) {
+    const d = h[watDate(new Date(now.getTime() - i * 86400000))];
+    if (d && d.lat_n) daily.push(d.lat_sum / d.lat_n);
+  }
+  if (daily.length >= 3) return Math.round(median(daily));
+  const ms = recent.slice(0, -1).filter((x) => x[2] !== null).map((x) => x[2]);
+  return ms.length >= 12 ? median(ms) : null;
+}
+
 async function main() {
   const components = JSON.parse(await readFile(process.env.COMPONENTS_FILE || join(ROOT, 'components.json'), 'utf8'));
   const history = await readJSON(join(DATA, 'history.json'), {});
   const state = await readJSON(join(DATA, 'state.json'), {});
   const incidents = await readJSON(join(DATA, 'incidents.json'), []);
+  const recentAll = await readJSON(join(DATA, 'recent.json'), {});
   const now = new Date();
   const today = watDate(now);
 
@@ -172,10 +202,19 @@ async function main() {
     }
     for (const d of Object.keys(h)) if (d < watDate(new Date(now.getTime() - KEEP_DAYS * 86400000))) delete h[d];
 
+    // Last 24 hours of individual checks: [epoch seconds, 0 ok / 1 degraded / 2 outage, ms or null].
+    const recent = (recentAll[c.id] || []).filter((x) => x[0] * 1000 > now.getTime() - RECENT_MS);
+    recent.push([Math.round(now.getTime() / 1000), CODE[r.status], r.status === 'outage' ? null : r.latency_ms]);
+    recentAll[c.id] = recent;
+    const typical = typicalLatency(h, recent, now);
+    const latencyNow = r.status === 'outage' ? null : r.latency_ms;
+    const slower = Boolean(typical && latencyNow && latencyNow > Math.max(typical * 2, typical + 1000));
+
     out.push({
       id: c.id,
       name: c.name,
       description: c.description,
+      impact: c.impact || null,
       status: shown,
       since: st.since,
       latency_ms: r.status === 'outage' ? null : r.latency_ms,
@@ -183,7 +222,10 @@ async function main() {
       uptime_24h: uptimeOver(h, now, 1),
       uptime_30d: uptimeOver(h, now, 30),
       uptime_90d: uptimeOver(h, now, 90),
+      typical_ms: typical,
+      slower_than_usual: slower,
       days: summarizeDays(h, now),
+      recent,
     });
   }
 
@@ -202,6 +244,7 @@ async function main() {
   await writeJSON(join(DATA, 'history.json'), history);
   await writeJSON(join(DATA, 'state.json'), state);
   await writeJSON(join(DATA, 'incidents.json'), incidents.slice(0, 500));
+  await writeJSON(join(DATA, 'recent.json'), recentAll);
 
   for (const c of out) console.log(`${c.status.padEnd(11)} ${String(c.latency_ms ?? '-').padStart(6)} ms  ${c.name}`);
   console.log(`overall: ${worst}`);
