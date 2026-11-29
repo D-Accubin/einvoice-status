@@ -39,3 +39,15 @@ auto-incident. Fields: `id`, `component`, `title`, `status`, `started_at`, `reso
 
 The portal's CSP only allows same-origin fetches, so nginx on einvoice.nrs.gov.ng serves `/status.json` by
 proxying to the published file. Later, status.einvoice.nrs.gov.ng can point straight at the published site.
+
+## History before live monitoring (`backfill.mjs`)
+
+Days before the checker started are rebuilt from the gateway's nginx access logs (.179, about 2 months
+including the dated `.backup` rotations). The scan counts, per host and 5-minute bucket, requests and
+500/502/504 failures. 503 is left out because nginx rate limiting answers 503. Then:
+
+- **Bucket states:** a bucket is an *outage* when at least half of 3 or more requests failed, and
+  *degraded* at 5% or more.
+- **Loading:** `node backfill.mjs <scan-output> <data-dir>` loads those days, marked `source: "logs"`.
+- **Thin days:** days with too little logged traffic are left as no data.
+- **Live data wins:** days measured by the live checker are never overwritten.
