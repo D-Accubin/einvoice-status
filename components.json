@@ -3,46 +3,68 @@
     "id": "core-api",
     "name": "Core API",
     "description": "Validate, sign, confirm and transmit invoices (einvoice1.nrs.gov.ng)",
-    "slow_ms": 3000,
+    "slow_ms": 5000,
     "probes": [
-      { "url": "https://einvoice1.nrs.gov.ng/health", "expect_status": 200, "expect_body": "OK" },
-      { "url": "https://einvoice1.nrs.gov.ng/api/v1/invoice/resources/currencies", "expect_status": 200 }
+      {
+        "url": "https://einvoice1.nrs.gov.ng/health",
+        "expect_status": 200,
+        "expect_body": "OK"
+      },
+      {
+        "url": "https://einvoice1.nrs.gov.ng/api/v1/invoice/resources/currencies",
+        "expect_status": 200
+      }
     ]
   },
   {
     "id": "platform-api",
     "name": "Login, OTP and enablement",
     "description": "Taxpayer accounts, sign-in and enablement (api.firsmbs.com)",
-    "slow_ms": 3000,
+    "slow_ms": 5000,
     "probes": [
-      { "url": "https://api.firsmbs.com/api/v1/integrators", "expect_status": 200, "expect_json_code": 200 }
+      {
+        "url": "https://api.firsmbs.com/api/v1/integrators",
+        "expect_status": 200,
+        "expect_json_code": 200
+      }
     ]
   },
   {
     "id": "taxid-verification",
     "name": "TIN / Tax ID verification",
     "description": "Tax ID and TIN lookups used by enablement and Check Enablement Status",
-    "slow_ms": 8000,
+    "slow_ms": 10000,
     "probes": [
-      { "url": "https://api.firsmbs.com/api/v1/tinVerification/2522418180759", "expect_status": 200, "expect_json_code": 200 }
+      {
+        "url": "https://api.firsmbs.com/api/v1/tinVerification/2522418180759",
+        "expect_status": 200,
+        "expect_json_code": 200
+      }
     ]
   },
   {
     "id": "portal",
     "name": "Taxpayer portal",
     "description": "einvoice.nrs.gov.ng website",
-    "slow_ms": 4000,
+    "slow_ms": 6000,
     "probes": [
-      { "url": "https://einvoice.nrs.gov.ng/", "expect_status": 200, "expect_body": "id=\"root\"" }
+      {
+        "url": "https://einvoice.nrs.gov.ng/",
+        "expect_status": 200,
+        "expect_body": "id=\"root\""
+      }
     ]
   },
   {
     "id": "sandbox",
     "name": "Sandbox API",
     "description": "Integration testing environment (sandbox.einvoice.nrs.gov.ng)",
-    "slow_ms": 3000,
+    "slow_ms": 5000,
     "probes": [
-      { "url": "https://sandbox.einvoice.nrs.gov.ng/api/v1/invoice/resources/currencies", "expect_status": 200 }
+      {
+        "url": "https://sandbox.einvoice.nrs.gov.ng/api/v1/invoice/resources/currencies",
+        "expect_status": 200
+      }
     ]
   }
 ]
