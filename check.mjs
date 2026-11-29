@@ -1,0 +1,213 @@
+// E-invoicing API status checker.
+// Probes each component from outside the platform, then writes:
+//   public/status.json   what the status page reads
+//   data/history.json    per-day check counts (90 days)
+//   data/state.json      last status per component + open auto-incidents
+//   data/incidents.json  incidents (auto-detected outages + manual notes)
+// No dependencies; Node 18+.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const OUT = process.env.STATUS_OUT_DIR || join(ROOT, 'public');
+const DATA = process.env.STATUS_DATA_DIR || join(ROOT, 'data');
+const TIMEOUT_MS = Number(process.env.PROBE_TIMEOUT_MS || 20000);
+const RETRY_DELAY_MS = Number(process.env.PROBE_RETRY_DELAY_MS || 3000);
+const KEEP_DAYS = 90;
+const WAT_OFFSET_MS = 60 * 60 * 1000; // Africa/Lagos, UTC+1, no DST
+const OUTAGE_AFTER = 2; // consecutive failed runs before an outage is declared
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const watDate = (d) => new Date(d.getTime() + WAT_OFFSET_MS).toISOString().slice(0, 10);
+
+async function readJSON(path, fallback) {
+  try {
+    return JSON.parse(await readFile(path, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+
+async function writeJSON(path, value) {
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, JSON.stringify(value, null, 2) + '\n');
+}
+
+// One HTTP probe. Returns { ok, ms, reason }. Never records response bodies.
+async function probeOnce(p) {
+  const started = Date.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(p.url, {
+      method: 'GET',
+      headers: { Accept: 'application/json, text/html;q=0.9', 'User-Agent': 'einvoice-status-checker/1.0', ...(p.headers || {}) },
+      redirect: 'follow',
+      signal: ctrl.signal,
+    });
+    const body = await res.text();
+    const ms = Date.now() - started;
+    if (res.status !== (p.expect_status || 200)) return { ok: false, ms, reason: `HTTP ${res.status}` };
+    if (p.expect_body && !body.includes(p.expect_body)) return { ok: false, ms, reason: 'unexpected response' };
+    if (p.expect_json_code !== undefined) {
+      let code;
+      try {
+        code = JSON.parse(body).code;
+      } catch {
+        return { ok: false, ms, reason: 'invalid JSON' };
+      }
+      if (code !== p.expect_json_code) return { ok: false, ms, reason: `code ${code}` };
+    }
+    return { ok: true, ms };
+  } catch (e) {
+    const ms = Date.now() - started;
+    return { ok: false, ms, reason: e.name === 'AbortError' ? `timeout after ${TIMEOUT_MS / 1000}s` : 'connection failed' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// A probe gets one retry so a single dropped request is not reported as an outage.
+async function probe(p) {
+  const first = await probeOnce(p);
+  if (first.ok) return first;
+  await sleep(RETRY_DELAY_MS);
+  return probeOnce(p);
+}
+
+async function checkComponent(c) {
+  const results = await Promise.all(c.probes.map(probe));
+  const failed = results.filter((r) => !r.ok);
+  const latency = Math.max(...results.map((r) => r.ms));
+  let status;
+  if (failed.length === results.length) status = 'outage';
+  else if (failed.length > 0 || latency > c.slow_ms) status = 'degraded';
+  else status = 'operational';
+  const reason = failed.length ? failed.map((f) => f.reason).join('; ') : latency > c.slow_ms ? `slow (${latency} ms)` : null;
+  return { status, latency_ms: latency, reason };
+}
+
+function summarizeDays(hist, now) {
+  const days = [];
+  for (let i = KEEP_DAYS - 1; i >= 0; i--) {
+    const date = watDate(new Date(now.getTime() - i * 86400000));
+    const d = hist[date];
+    if (!d) {
+      days.push({ date, status: 'none' });
+      continue;
+    }
+    const total = d.ok + d.degraded + d.outage;
+    const uptime = total ? ((d.ok + d.degraded) / total) * 100 : null;
+    const status = d.outage >= OUTAGE_AFTER ? 'outage' : d.degraded + d.outage > 0 ? 'degraded' : 'operational';
+    days.push({ date, status, uptime: uptime === null ? null : Math.round(uptime * 100) / 100, checks: total });
+  }
+  return days;
+}
+
+function uptimeOver(hist, now, nDays) {
+  let up = 0;
+  let total = 0;
+  for (let i = 0; i < nDays; i++) {
+    const d = hist[watDate(new Date(now.getTime() - i * 86400000))];
+    if (!d) continue;
+    up += d.ok + d.degraded;
+    total += d.ok + d.degraded + d.outage;
+  }
+  return total ? Math.round((up / total) * 10000) / 100 : null;
+}
+
+async function main() {
+  const components = JSON.parse(await readFile(process.env.COMPONENTS_FILE || join(ROOT, 'components.json'), 'utf8'));
+  const history = await readJSON(join(DATA, 'history.json'), {});
+  const state = await readJSON(join(DATA, 'state.json'), {});
+  const incidents = await readJSON(join(DATA, 'incidents.json'), []);
+  const now = new Date();
+  const today = watDate(now);
+
+  const checked = await Promise.all(components.map(async (c) => ({ c, r: await checkComponent(c) })));
+
+  const out = [];
+  for (const { c, r } of checked) {
+    const st = state[c.id] || { status: 'operational', since: now.toISOString(), fails: 0 };
+    st.fails = r.status === 'outage' ? st.fails + 1 : 0;
+    // Report an outage only after OUTAGE_AFTER consecutive failed runs; until then it shows as degraded.
+    const shown = r.status === 'outage' && st.fails < OUTAGE_AFTER ? 'degraded' : r.status;
+    if (shown !== st.status) {
+      st.status = shown;
+      st.since = now.toISOString();
+    }
+
+    // Auto-incidents: open on outage, resolve on recovery.
+    if (shown === 'outage' && !st.incident) {
+      const id = `auto-${c.id}-${now.toISOString().replace(/[-:.TZ]/g, '').slice(0, 12)}`;
+      incidents.unshift({
+        id,
+        component: c.id,
+        title: `${c.name} unavailable`,
+        status: 'investigating',
+        auto: true,
+        started_at: now.toISOString(),
+        resolved_at: null,
+        updates: [{ at: now.toISOString(), body: `Automated checks cannot reach ${c.name} (${r.reason}).` }],
+      });
+      st.incident = id;
+    } else if (shown !== 'outage' && st.incident) {
+      const inc = incidents.find((i) => i.id === st.incident);
+      if (inc && !inc.resolved_at) {
+        inc.status = 'resolved';
+        inc.resolved_at = now.toISOString();
+        inc.updates.unshift({ at: now.toISOString(), body: `${c.name} is responding again.` });
+      }
+      delete st.incident;
+    }
+    state[c.id] = st;
+
+    const h = (history[c.id] ||= {});
+    const day = (h[today] ||= { ok: 0, degraded: 0, outage: 0, lat_sum: 0, lat_n: 0 });
+    day[r.status === 'operational' ? 'ok' : r.status] += 1;
+    if (r.status !== 'outage') {
+      day.lat_sum += r.latency_ms;
+      day.lat_n += 1;
+    }
+    for (const d of Object.keys(h)) if (d < watDate(new Date(now.getTime() - KEEP_DAYS * 86400000))) delete h[d];
+
+    out.push({
+      id: c.id,
+      name: c.name,
+      description: c.description,
+      status: shown,
+      since: st.since,
+      latency_ms: r.status === 'outage' ? null : r.latency_ms,
+      avg_latency_today_ms: day.lat_n ? Math.round(day.lat_sum / day.lat_n) : null,
+      uptime_24h: uptimeOver(h, now, 1),
+      uptime_30d: uptimeOver(h, now, 30),
+      uptime_90d: uptimeOver(h, now, 90),
+      days: summarizeDays(h, now),
+    });
+  }
+
+  const rank = { operational: 0, degraded: 1, outage: 2 };
+  const worst = out.reduce((w, c) => (rank[c.status] > rank[w] ? c.status : w), 'operational');
+  const cutoff = new Date(now.getTime() - 30 * 86400000).toISOString();
+  const shownIncidents = incidents.filter((i) => !i.resolved_at || i.resolved_at >= cutoff).slice(0, 50);
+
+  await writeJSON(join(OUT, 'status.json'), {
+    generated_at: now.toISOString(),
+    check_interval_minutes: Number(process.env.CHECK_INTERVAL_MINUTES || 5),
+    overall: worst,
+    components: out,
+    incidents: shownIncidents,
+  });
+  await writeJSON(join(DATA, 'history.json'), history);
+  await writeJSON(join(DATA, 'state.json'), state);
+  await writeJSON(join(DATA, 'incidents.json'), incidents.slice(0, 500));
+
+  for (const c of out) console.log(`${c.status.padEnd(11)} ${String(c.latency_ms ?? '-').padStart(6)} ms  ${c.name}`);
+  console.log(`overall: ${worst}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
