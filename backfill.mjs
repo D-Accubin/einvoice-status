@@ -26,28 +26,39 @@ const isoDay = (d) => {
 // Which host/class traffic stands for which component, and how many 5-minute
 // buckets with traffic a day needs before it is trusted (busy services go quiet
 // only when something is wrong with logging, so a thin day is left as "no data").
+const FMBS = /^(api\.firsmbs\.com|prod\.firsmbs\.com|live-firs-mbs\.whoisid\.io)$/;
 const RULES = [
-  { id: 'core-api', match: (h) => /^einvoice1\.(nrs|firs)\.gov\.ng$/.test(h), minBuckets: 144 },
-  { id: 'portal', match: (h) => /^(www\.)?einvoice\.(nrs|firs)\.gov\.ng$/.test(h), minBuckets: 144 },
-  { id: 'platform-api', match: (h, c) => /^api\.firsmbs\.com$/.test(h) && c !== 'tin', minBuckets: 24 },
-  { id: 'taxid-verification', match: (h, c) => /^api\.firsmbs\.com$/.test(h) && c === 'tin', minBuckets: 1 },
+  { id: 'core-api', match: (h) => /^einvoice1\.(nrs|firs)\.gov\.ng$/.test(h), minBuckets: 12 },
+  { id: 'portal', match: (h) => /^(www\.)?einvoice\.(nrs|firs)\.gov\.ng$/.test(h), minBuckets: 12 },
+  { id: 'platform-api', match: (h, c) => FMBS.test(h) && c === 'api', minBuckets: 12 },
+  { id: 'taxid-verification', match: (h, c) => FMBS.test(h) && c === 'tin', minBuckets: 1 },
   { id: 'sandbox', match: (h) => /^sandbox\.einvoice\.(nrs|firs)\.gov\.ng$/.test(h), minBuckets: 12 },
 ];
 
 const text = await readFile(input, 'utf8');
-const agg = {}; // id -> day -> {traffic, outage, degraded}
+// 1. Per host/class/day, keep the largest figures seen in any one log file: the dated
+//    .backup files are copies of rotated logs, so the same day can appear twice.
+const perHost = {};
 for (const line of text.replace(/\r/g, '').split('\n')) {
   if (!line.startsWith('BF ')) continue;
   const [, logHost, cls, day, traffic, outage, degraded] = line.trim().split(/\s+/);
   const host = (logHost.split(':')[1] || '').toLowerCase().replace(/:\d+$/, '');
-  const rule = RULES.find((r) => r.match(host, cls));
+  const k = `${host}|${cls}|${isoDay(day)}`;
+  const v = (perHost[k] ||= { host, cls, day: isoDay(day), traffic: 0, outage: 0, degraded: 0 });
+  v.traffic = Math.max(v.traffic, Number(traffic));
+  v.outage = Math.max(v.outage, Number(outage));
+  v.degraded = Math.max(v.degraded, Number(degraded));
+}
+// 2. Several hosts can serve one component (e.g. .nrs and .firs names): buckets overlap
+//    in time, so take the busiest host's traffic and add problem buckets (capped below).
+const agg = {}; // id -> day -> {traffic, outage, degraded}
+for (const v of Object.values(perHost)) {
+  const rule = RULES.find((r) => r.match(v.host, v.cls));
   if (!rule) continue;
-  const d = ((agg[rule.id] ||= {})[isoDay(day)] ||= { traffic: 0, outage: 0, degraded: 0 });
-  // Several hosts/classes can feed one component: buckets overlap, so take the max
-  // traffic and add problem buckets.
-  d.traffic = Math.max(d.traffic, Number(traffic));
-  d.outage += Number(outage);
-  d.degraded += Number(degraded);
+  const d = ((agg[rule.id] ||= {})[v.day] ||= { traffic: 0, outage: 0, degraded: 0 });
+  d.traffic = Math.max(d.traffic, v.traffic);
+  d.outage += v.outage;
+  d.degraded += v.degraded;
 }
 
 const histPath = join(dataDir, 'history.json');
