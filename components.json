@@ -41,9 +41,16 @@
         "url": "https://api.firsmbs.com/api/v1/tinVerification/2522418180759",
         "expect_status": 200,
         "expect_json_code": 200
+      },
+      {
+        "url": "https://api.firsmbs.com/api/v1/tinVerification/20012345-0001",
+        "expect_status": [
+          200,
+          404
+        ]
       }
     ],
-    "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Try again in a few minutes."
+    "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Older 8-4 TINs that need the FIRS records are most affected. Try again later, or use the 13-digit Tax ID where you have it."
   },
   {
     "id": "portal",

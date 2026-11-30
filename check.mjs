@@ -48,7 +48,8 @@ async function probeOnce(p) {
     });
     const body = await res.text();
     const ms = Date.now() - started;
-    if (res.status !== (p.expect_status || 200)) return { ok: false, ms, reason: `HTTP ${res.status}` };
+    const allowed = [].concat(p.expect_status || 200);
+    if (!allowed.includes(res.status)) return { ok: false, ms, reason: `HTTP ${res.status}` };
     if (p.expect_body && !body.includes(p.expect_body)) return { ok: false, ms, reason: 'unexpected response' };
     if (p.expect_json_code !== undefined) {
       let code;
@@ -57,7 +58,7 @@ async function probeOnce(p) {
       } catch {
         return { ok: false, ms, reason: 'invalid JSON' };
       }
-      if (code !== p.expect_json_code) return { ok: false, ms, reason: `code ${code}` };
+      if (![].concat(p.expect_json_code).includes(code)) return { ok: false, ms, reason: `code ${code}` };
     }
     return { ok: true, ms };
   } catch (e) {
@@ -97,8 +98,10 @@ async function probe(p) {
 async function checkComponent(c) {
   const results = await Promise.all(c.probes.map(probe));
   const failed = results.filter((r) => !r.ok);
-  const latency = Math.max(...results.map((r) => r.ms));
-  const cold = Math.max(...results.map((r) => r.cold_ms ?? r.ms));
+  // Response time comes from the probes that answered; a failed probe's time is its timeout.
+  const timed = results.some((r) => r.ok) ? results.filter((r) => r.ok) : results;
+  const latency = Math.max(...timed.map((r) => r.ms));
+  const cold = Math.max(...timed.map((r) => r.cold_ms ?? r.ms));
   let status;
   if (failed.length === results.length) status = 'outage';
   else if (failed.length > 0 || latency > c.slow_ms) status = 'degraded';
