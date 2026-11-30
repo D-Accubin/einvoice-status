@@ -68,24 +68,43 @@ async function probeOnce(p) {
   }
 }
 
-// A probe gets one retry so a single dropped request is not reported as an outage.
+// One probe = a connection-opening request, then measured requests on the same
+// kept-alive connection. Integrations that keep connections open see the second
+// figure; the first (DNS + TCP + TLS + request) is reported separately as cold.
+// A failure gets one retry so a single dropped request is not reported as an outage.
 async function probe(p) {
-  const first = await probeOnce(p);
-  if (first.ok) return first;
-  await sleep(RETRY_DELAY_MS);
-  return probeOnce(p);
+  let first = await probeOnce(p);
+  if (!first.ok) {
+    await sleep(RETRY_DELAY_MS);
+    first = await probeOnce(p);
+    if (!first.ok) return first;
+  }
+  // Median of three requests on the open connection, so one slow hop does not swing the figure.
+  const warm = [];
+  for (let i = 0; i < 3; i++) {
+    let r = await probeOnce(p);
+    if (!r.ok) {
+      await sleep(RETRY_DELAY_MS);
+      r = await probeOnce(p);
+      if (!r.ok) return r;
+    }
+    warm.push(r.ms);
+  }
+  warm.sort((a, b) => a - b);
+  return { ok: true, ms: warm[1], cold_ms: first.ms };
 }
 
 async function checkComponent(c) {
   const results = await Promise.all(c.probes.map(probe));
   const failed = results.filter((r) => !r.ok);
   const latency = Math.max(...results.map((r) => r.ms));
+  const cold = Math.max(...results.map((r) => r.cold_ms ?? r.ms));
   let status;
   if (failed.length === results.length) status = 'outage';
   else if (failed.length > 0 || latency > c.slow_ms) status = 'degraded';
   else status = 'operational';
   const reason = failed.length ? failed.map((f) => f.reason).join('; ') : latency > c.slow_ms ? `slow (${latency} ms)` : null;
-  return { status, latency_ms: latency, reason };
+  return { status, latency_ms: latency, cold_ms: cold, reason };
 }
 
 function summarizeDays(hist, now) {
@@ -218,6 +237,7 @@ async function main() {
       status: shown,
       since: st.since,
       latency_ms: r.status === 'outage' ? null : r.latency_ms,
+      cold_latency_ms: r.status === 'outage' ? null : r.cold_ms,
       avg_latency_today_ms: day.lat_n ? Math.round(day.lat_sum / day.lat_n) : null,
       uptime_24h: uptimeOver(h, now, 1),
       uptime_30d: uptimeOver(h, now, 30),
@@ -237,6 +257,8 @@ async function main() {
   await writeJSON(join(OUT, 'status.json'), {
     generated_at: now.toISOString(),
     check_interval_minutes: Number(process.env.CHECK_INTERVAL_MINUTES || 5),
+    // latency_ms: request on an already-open connection; cold_latency_ms: including DNS, TCP and TLS setup.
+    latency_measurement: 'open-connection',
     overall: worst,
     components: out,
     incidents: shownIncidents,
@@ -246,7 +268,7 @@ async function main() {
   await writeJSON(join(DATA, 'incidents.json'), incidents.slice(0, 500));
   await writeJSON(join(DATA, 'recent.json'), recentAll);
 
-  for (const c of out) console.log(`${c.status.padEnd(11)} ${String(c.latency_ms ?? '-').padStart(6)} ms  ${c.name}`);
+  for (const c of out) console.log(`${c.status.padEnd(11)} ${String(c.latency_ms ?? '-').padStart(6)} ms (cold ${String(c.cold_latency_ms ?? '-').padStart(5)})  ${c.name}`);
   console.log(`overall: ${worst}`);
 }
 

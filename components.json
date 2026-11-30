@@ -3,7 +3,7 @@
     "id": "core-api",
     "name": "Core API",
     "description": "Validate, sign, confirm and transmit e-invoices",
-    "slow_ms": 5000,
+    "slow_ms": 3000,
     "probes": [
       {
         "url": "https://einvoice1.nrs.gov.ng/health",
@@ -21,7 +21,7 @@
     "id": "platform-api",
     "name": "Login, OTP and enablement",
     "description": "Taxpayer accounts, sign-in, OTP and enablement",
-    "slow_ms": 5000,
+    "slow_ms": 3000,
     "probes": [
       {
         "url": "https://api.firsmbs.com/api/v1/integrators",
@@ -35,7 +35,7 @@
     "id": "taxid-verification",
     "name": "TIN / Tax ID verification",
     "description": "Tax ID and TIN lookups used by enablement and Check Enablement Status",
-    "slow_ms": 10000,
+    "slow_ms": 8000,
     "probes": [
       {
         "url": "https://api.firsmbs.com/api/v1/tinVerification/2522418180759",
@@ -49,7 +49,7 @@
     "id": "portal",
     "name": "Taxpayer portal",
     "description": "The e-invoicing website and taxpayer portal",
-    "slow_ms": 6000,
+    "slow_ms": 4000,
     "probes": [
       {
         "url": "https://einvoice.nrs.gov.ng/",
@@ -63,7 +63,7 @@
     "id": "sandbox",
     "name": "Sandbox API",
     "description": "Integration testing environment for developers",
-    "slow_ms": 5000,
+    "slow_ms": 3000,
     "probes": [
       {
         "url": "https://sandbox.einvoice.nrs.gov.ng/api/v1/invoice/resources/currencies",
