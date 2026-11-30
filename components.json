@@ -35,7 +35,7 @@
     "id": "taxid-verification",
     "name": "TIN / Tax ID verification",
     "description": "Tax ID and TIN lookups used by enablement and Check Enablement Status",
-    "slow_ms": 8000,
+    "slow_ms": 15000,
     "probes": [
       {
         "url": "https://api.firsmbs.com/api/v1/tinVerification/2522418180759",
@@ -50,7 +50,7 @@
         ]
       }
     ],
-    "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Older 8-4 TINs that need the FIRS records are most affected. Try again later, or use the 13-digit Tax ID where you have it."
+    "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Try again in a few minutes, or use the 13-digit Tax ID where you have it."
   },
   {
     "id": "portal",
