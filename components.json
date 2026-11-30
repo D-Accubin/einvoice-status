@@ -47,7 +47,8 @@
         "expect_status": [
           200,
           404
-        ]
+        ],
+        "timed": false
       }
     ],
     "impact": "Enablement and Check Enablement Status may be slow or unable to confirm a Tax ID or TIN. Try again in a few minutes, or use the 13-digit Tax ID where you have it."

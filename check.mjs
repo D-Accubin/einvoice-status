@@ -96,10 +96,12 @@ async function probe(p) {
 }
 
 async function checkComponent(c) {
-  const results = await Promise.all(c.probes.map(probe));
+  const results = await Promise.all(c.probes.map(async (p) => ({ ...(await probe(p)), timed: p.timed !== false })));
   const failed = results.filter((r) => !r.ok);
   // Response time comes from the probes that answered; a failed probe's time is its timeout.
-  const timed = results.some((r) => r.ok) ? results.filter((r) => r.ok) : results;
+  // Probes marked "timed": false (e.g. a deliberate not-found lookup) count for pass/fail only.
+  const answered = results.filter((r) => r.ok && r.timed);
+  const timed = answered.length ? answered : results.some((r) => r.ok) ? results.filter((r) => r.ok) : results;
   const latency = Math.max(...timed.map((r) => r.ms));
   const cold = Math.max(...timed.map((r) => r.cold_ms ?? r.ms));
   let status;
