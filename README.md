@@ -3,7 +3,7 @@
 External status checker for the NRS e-invoicing platform. It feeds the **API Status** page at
 https://einvoice.nrs.gov.ng/status.
 
-Every 5 minutes, `check.mjs` probes each component (one request to open the connection, then the median of three requests on that open connection, which is what integrations with keep-alive see; the first request is reported as `cold_latency_ms`) in `components.json` from outside the NRS network.
+Every 6 minutes, `check.mjs` probes each component (one request to open the connection, then the median of three requests on that open connection, which is what integrations with keep-alive see; the first request is reported as `cold_latency_ms`) in `components.json` from outside the NRS network.
 It then writes:
 
 | File | Purpose |
