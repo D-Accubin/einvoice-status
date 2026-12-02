@@ -1,7 +1,12 @@
 name: status-check
+# GitHub starts scheduled runs late (every 12-35 minutes in practice, not every 5),
+# which left the status page "out of date" for long stretches. So each run now
+# checks repeatedly for up to ~50 minutes, one check every 6 minutes, and a new
+# run is queued every 15 minutes to take over when the current one ends.
+# 6 minutes keeps GitHub Pages under its soft limit of 10 builds an hour.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +16,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 60
+    env:
+      INTERVAL_SECONDS: 360
+      RUN_FOR_SECONDS: 3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,17 +34,29 @@ jobs:
           else
             mkdir -p site
           fi
-      - name: Run checks
+      - name: Check and publish on a loop
         env:
           STATUS_OUT_DIR: site
           STATUS_DATA_DIR: site/data
-        run: node check.mjs
-      # Single-commit branch: history.json carries the 90-day record, so git history is not needed.
-      - name: Publish
-        working-directory: site
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          rm -rf .git; git init -q -b gh-pages
-          touch .nojekyll
-          git add -A
-          git -c user.name="einvoice-status" -c user.email="einvoice-status@users.noreply.github.com" commit -q -m "status $(date -u +%FT%TZ)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          start=$(date +%s)
+          while :; do
+            began=$(date +%s)
+            # A failed check or push is logged and retried on the next round,
+            # so one bad round does not end the run.
+            if node check.mjs; then
+              # Single-commit branch: history.json carries the 90-day record.
+              ( cd site
+                rm -rf .git; git init -q -b gh-pages
+                touch .nojekyll
+                git add -A
+                git -c user.name="einvoice-status" -c user.email="einvoice-status@users.noreply.github.com" commit -q -m "status $(date -u +%FT%TZ)"
+                git push -q -f "$PUSH_URL" gh-pages ) || echo "::warning::publish failed at $(date -u +%T)"
+            else
+              echo "::warning::check.mjs failed at $(date -u +%T)"
+            fi
+            next=$((began + INTERVAL_SECONDS))
+            if [ $((next - start)) -ge "$RUN_FOR_SECONDS" ]; then break; fi
+            sleep $((next - $(date +%s) > 0 ? next - $(date +%s) : 0))
+          done
