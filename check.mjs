@@ -60,6 +60,23 @@ async function probeOnce(p) {
       }
       if (![].concat(p.expect_json_code).includes(code)) return { ok: false, ms, reason: `code ${code}` };
     }
+    // expect_json: {field: allowed value(s)} must all match. degraded_json: a match passes the probe
+    // but marks the component degraded. A "reason" field in the body is used as the explanation.
+    if (p.expect_json || p.degraded_json) {
+      let j;
+      try {
+        j = JSON.parse(body);
+      } catch {
+        return { ok: false, ms, reason: 'invalid JSON' };
+      }
+      const why = (k) => (typeof j.reason === 'string' && j.reason ? j.reason.slice(0, 200) : `${k} ${j[k]}`);
+      for (const [k, v] of Object.entries(p.expect_json || {})) {
+        if (![].concat(v).includes(j[k])) return { ok: false, ms, reason: why(k) };
+      }
+      for (const [k, v] of Object.entries(p.degraded_json || {})) {
+        if ([].concat(v).includes(j[k])) return { ok: true, ms, degraded: true, reason: why(k) };
+      }
+    }
     return { ok: true, ms };
   } catch (e) {
     const ms = Date.now() - started;
@@ -92,7 +109,7 @@ async function probe(p) {
     warm.push(r.ms);
   }
   warm.sort((a, b) => a - b);
-  return { ok: true, ms: warm[1], cold_ms: first.ms };
+  return { ok: true, ms: warm[1], cold_ms: first.ms, ...(first.degraded ? { degraded: true, reason: first.reason } : {}) };
 }
 
 async function checkComponent(c) {
@@ -104,11 +121,12 @@ async function checkComponent(c) {
   const timed = answered.length ? answered : results.some((r) => r.ok) ? results.filter((r) => r.ok) : results;
   const latency = Math.max(...timed.map((r) => r.ms));
   const cold = Math.max(...timed.map((r) => r.cold_ms ?? r.ms));
+  const soft = results.filter((r) => r.ok && r.degraded);
   let status;
   if (failed.length === results.length) status = 'outage';
-  else if (failed.length > 0 || latency > c.slow_ms) status = 'degraded';
+  else if (failed.length > 0 || soft.length > 0 || latency > c.slow_ms) status = 'degraded';
   else status = 'operational';
-  const reason = failed.length ? failed.map((f) => f.reason).join('; ') : latency > c.slow_ms ? `slow (${latency} ms)` : null;
+  const reason = failed.length || soft.length ? [...failed, ...soft].map((f) => f.reason).join('; ') : latency > c.slow_ms ? `slow (${latency} ms)` : null;
   return { status, latency_ms: latency, cold_ms: cold, reason };
 }
 
@@ -198,12 +216,12 @@ async function main() {
       incidents.unshift({
         id,
         component: c.id,
-        title: `${c.name} unavailable`,
+        title: c.incident_title || `${c.name} unavailable`,
         status: 'investigating',
         auto: true,
         started_at: now.toISOString(),
         resolved_at: null,
-        updates: [{ at: now.toISOString(), body: `Automated checks cannot reach ${c.name} (${r.reason}).` }],
+        updates: [{ at: now.toISOString(), body: `Automated checks found a problem with ${c.name} (${r.reason}).` }],
       });
       st.incident = id;
     } else if (shown !== 'outage' && st.incident) {
