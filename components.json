@@ -18,35 +18,6 @@
     "impact": "Invoice validation, signing, confirmation and transmission may fail or time out. Keep invoices queued in your ERP or access point and resubmit when service returns; do not issue duplicates."
   },
   {
-    "id": "invoice-flow",
-    "name": "Invoices being saved",
-    "description": "Checks that signed invoices are actually recorded, not only that the API answers",
-    "slow_ms": 15000,
-    "probes": [
-      {
-        "url": "https://einvoice1.nrs.gov.ng/trade/v1/health/invoices",
-        "expect_status": [
-          200,
-          503
-        ],
-        "expect_json": {
-          "status": [
-            "ok",
-            "unknown"
-          ]
-        },
-        "degraded_json": {
-          "status": [
-            "unknown"
-          ]
-        },
-        "timed": false
-      }
-    ],
-    "impact": "Invoices sent for signing may be rejected or not recorded even though the API answers. Keep invoices queued in your ERP or access point and resubmit when service returns; do not issue duplicates.",
-    "incident_title": "Invoices not being saved"
-  },
-  {
     "id": "platform-api",
     "name": "Login, OTP and enablement",
     "description": "Taxpayer accounts, sign-in, OTP and enablement",

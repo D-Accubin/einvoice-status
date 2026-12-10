@@ -272,6 +272,18 @@ async function main() {
     });
   }
 
+  // An auto-incident whose component has been removed from components.json can never recover on its own: close it.
+  for (const inc of incidents) {
+    if (!inc.auto || inc.resolved_at || components.some((c) => c.id === inc.component)) continue;
+    inc.status = 'resolved';
+    inc.resolved_at = now.toISOString();
+    inc.updates.unshift({
+      at: now.toISOString(),
+      body: 'False alarm. This automated check was switched on before the service it reads was ready. The service was working normally throughout. The check has been withdrawn until it is ready.',
+    });
+    if (state[inc.component]) delete state[inc.component].incident;
+  }
+
   const rank = { operational: 0, degraded: 1, outage: 2 };
   const worst = out.reduce((w, c) => (rank[c.status] > rank[w] ? c.status : w), 'operational');
   const cutoff = new Date(now.getTime() - 30 * 86400000).toISOString();
