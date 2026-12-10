@@ -216,20 +216,22 @@ async function main() {
       incidents.unshift({
         id,
         component: c.id,
-        title: c.incident_title || `${c.name} unavailable`,
+        title: `${c.name}: service disruption`,
         status: 'investigating',
         auto: true,
         started_at: now.toISOString(),
         resolved_at: null,
-        updates: [{ at: now.toISOString(), body: `Automated checks found a problem with ${c.name} (${r.reason}).` }],
+        // Public wording stays neutral: no error codes or internal detail (the reason goes to the job log only).
+        updates: [{ at: now.toISOString(), body: `Some requests to ${c.name} may not complete as expected. We are working to restore normal service.` }],
       });
+      console.log(`incident opened for ${c.id}: ${r.reason}`);
       st.incident = id;
     } else if (shown !== 'outage' && st.incident) {
       const inc = incidents.find((i) => i.id === st.incident);
       if (inc && !inc.resolved_at) {
         inc.status = 'resolved';
         inc.resolved_at = now.toISOString();
-        inc.updates.unshift({ at: now.toISOString(), body: `${c.name} is responding again.` });
+        inc.updates.unshift({ at: now.toISOString(), body: `${c.name} is operating normally.` });
       }
       delete st.incident;
     }
@@ -272,16 +274,15 @@ async function main() {
     });
   }
 
-  // An auto-incident whose component has been removed from components.json can never recover on its own: close it.
-  for (const inc of incidents) {
-    if (!inc.auto || inc.resolved_at || components.some((c) => c.id === inc.component)) continue;
-    inc.status = 'resolved';
-    inc.resolved_at = now.toISOString();
-    inc.updates.unshift({
-      at: now.toISOString(),
-      body: 'False alarm. This automated check was switched on before the service it reads was ready. The service was working normally throughout. The check has been withdrawn until it is ready.',
-    });
-    if (state[inc.component]) delete state[inc.component].incident;
+  // A component removed from components.json was withdrawn (e.g. a check switched on too early): its
+  // auto-incidents were never about the service, so they are dropped rather than published.
+  for (let i = incidents.length - 1; i >= 0; i--) {
+    const inc = incidents[i];
+    if (inc.auto && !components.some((c) => c.id === inc.component)) {
+      console.log(`dropped auto-incident ${inc.id} of withdrawn component ${inc.component}`);
+      incidents.splice(i, 1);
+      delete state[inc.component];
+    }
   }
 
   const rank = { operational: 0, degraded: 1, outage: 2 };
