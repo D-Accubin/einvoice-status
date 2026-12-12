@@ -1,0 +1,27 @@
+{
+  "core-api": {
+    "status": "operational",
+    "since": "2026-12-11T19:10:46.868Z",
+    "fails": 0
+  },
+  "platform-api": {
+    "status": "operational",
+    "since": "2026-12-10T06:21:52.028Z",
+    "fails": 0
+  },
+  "taxid-verification": {
+    "status": "operational",
+    "since": "2026-12-10T06:21:52.028Z",
+    "fails": 0
+  },
+  "portal": {
+    "status": "operational",
+    "since": "2026-12-11T16:27:40.954Z",
+    "fails": 0
+  },
+  "sandbox": {
+    "status": "operational",
+    "since": "2026-12-10T06:21:52.028Z",
+    "fails": 0
+  }
+}

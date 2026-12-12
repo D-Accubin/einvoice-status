@@ -1,0 +1,1454 @@
+{
+  "core-api": {
+    "2026-11-29": {
+      "ok": 3,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 6002,
+      "lat_n": 3
+    },
+    "2026-11-30": {
+      "ok": 116,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 113624,
+      "lat_n": 116
+    },
+    "2026-10-01": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-06": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-11": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-13": {
+      "source": "logs",
+      "ok": 285,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-15": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-22": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 2,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-26": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-28": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-30": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-01": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-03": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-06": {
+      "source": "logs",
+      "ok": 285,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-08": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-10": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-12": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-17": {
+      "source": "logs",
+      "ok": 183,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-20": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-22": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-24": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-26": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-28": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-01": {
+      "ok": 81,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 78269,
+      "lat_n": 82
+    },
+    "2026-12-02": {
+      "ok": 193,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 184560,
+      "lat_n": 193
+    },
+    "2026-12-03": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 258307,
+      "lat_n": 266
+    },
+    "2026-12-04": {
+      "ok": 260,
+      "degraded": 4,
+      "outage": 0,
+      "lat_sum": 267180,
+      "lat_n": 264
+    },
+    "2026-12-05": {
+      "ok": 263,
+      "degraded": 2,
+      "outage": 0,
+      "lat_sum": 244792,
+      "lat_n": 265
+    },
+    "2026-12-06": {
+      "ok": 263,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 253201,
+      "lat_n": 266
+    },
+    "2026-12-07": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 253910,
+      "lat_n": 265
+    },
+    "2026-12-08": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 250149,
+      "lat_n": 266
+    },
+    "2026-12-09": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 236331,
+      "lat_n": 268
+    },
+    "2026-12-10": {
+      "ok": 265,
+      "degraded": 1,
+      "outage": 1,
+      "lat_sum": 241140,
+      "lat_n": 266
+    },
+    "2026-12-11": {
+      "ok": 259,
+      "degraded": 3,
+      "outage": 6,
+      "lat_sum": 258788,
+      "lat_n": 262
+    },
+    "2026-12-12": {
+      "ok": 153,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 126824,
+      "lat_n": 153
+    }
+  },
+  "platform-api": {
+    "2026-11-29": {
+      "ok": 3,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 3809,
+      "lat_n": 3
+    },
+    "2026-11-30": {
+      "ok": 116,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 55848,
+      "lat_n": 116
+    },
+    "2026-10-10": {
+      "source": "logs",
+      "ok": 181,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-11": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 2,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-13": {
+      "source": "logs",
+      "ok": 285,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-15": {
+      "source": "logs",
+      "ok": 262,
+      "degraded": 26,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-18": {
+      "source": "logs",
+      "ok": 176,
+      "degraded": 5,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-20": {
+      "source": "logs",
+      "ok": 179,
+      "degraded": 2,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-22": {
+      "source": "logs",
+      "ok": 279,
+      "degraded": 9,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-25": {
+      "source": "logs",
+      "ok": 181,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-26": {
+      "source": "logs",
+      "ok": 282,
+      "degraded": 6,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-28": {
+      "source": "logs",
+      "ok": 284,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-30": {
+      "source": "logs",
+      "ok": 283,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-01": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-03": {
+      "source": "logs",
+      "ok": 284,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-06": {
+      "source": "logs",
+      "ok": 284,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-08": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-10": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-12": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-15": {
+      "source": "logs",
+      "ok": 180,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-17": {
+      "source": "logs",
+      "ok": 183,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-19": {
+      "source": "logs",
+      "ok": 174,
+      "degraded": 3,
+      "outage": 2,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-20": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-22": {
+      "source": "logs",
+      "ok": 284,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-23": {
+      "source": "logs",
+      "ok": 178,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-24": {
+      "source": "logs",
+      "ok": 277,
+      "degraded": 10,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-25": {
+      "source": "logs",
+      "ok": 172,
+      "degraded": 9,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-26": {
+      "source": "logs",
+      "ok": 281,
+      "degraded": 7,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-28": {
+      "source": "logs",
+      "ok": 253,
+      "degraded": 35,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-01": {
+      "ok": 82,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 36057,
+      "lat_n": 82
+    },
+    "2026-12-02": {
+      "ok": 193,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 86361,
+      "lat_n": 193
+    },
+    "2026-12-03": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 115654,
+      "lat_n": 266
+    },
+    "2026-12-04": {
+      "ok": 263,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 118119,
+      "lat_n": 264
+    },
+    "2026-12-05": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 112210,
+      "lat_n": 265
+    },
+    "2026-12-06": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 110968,
+      "lat_n": 266
+    },
+    "2026-12-07": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 116087,
+      "lat_n": 265
+    },
+    "2026-12-08": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 111293,
+      "lat_n": 266
+    },
+    "2026-12-09": {
+      "ok": 267,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 111251,
+      "lat_n": 267
+    },
+    "2026-12-10": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 113194,
+      "lat_n": 266
+    },
+    "2026-12-11": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 104615,
+      "lat_n": 268
+    },
+    "2026-12-12": {
+      "ok": 153,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 66056,
+      "lat_n": 153
+    }
+  },
+  "taxid-verification": {
+    "2026-11-29": {
+      "ok": 3,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 3364,
+      "lat_n": 3
+    },
+    "2026-11-30": {
+      "ok": 93,
+      "degraded": 23,
+      "outage": 0,
+      "lat_sum": 49571,
+      "lat_n": 116
+    },
+    "2026-10-10": {
+      "source": "logs",
+      "ok": 178,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-11": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-13": {
+      "source": "logs",
+      "ok": 278,
+      "degraded": 6,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-15": {
+      "source": "logs",
+      "ok": 200,
+      "degraded": 43,
+      "outage": 44,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-18": {
+      "source": "logs",
+      "ok": 116,
+      "degraded": 65,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-20": {
+      "source": "logs",
+      "ok": 116,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-22": {
+      "source": "logs",
+      "ok": 228,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-25": {
+      "source": "logs",
+      "ok": 113,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-26": {
+      "source": "logs",
+      "ok": 269,
+      "degraded": 6,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-28": {
+      "source": "logs",
+      "ok": 284,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-30": {
+      "source": "logs",
+      "ok": 280,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-01": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-03": {
+      "source": "logs",
+      "ok": 276,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-06": {
+      "source": "logs",
+      "ok": 269,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-08": {
+      "source": "logs",
+      "ok": 249,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-10": {
+      "source": "logs",
+      "ok": 265,
+      "degraded": 22,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-12": {
+      "source": "logs",
+      "ok": 261,
+      "degraded": 25,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-15": {
+      "source": "logs",
+      "ok": 170,
+      "degraded": 1,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-17": {
+      "source": "logs",
+      "ok": 156,
+      "degraded": 21,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-19": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 18,
+      "outage": 161,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-20": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 98,
+      "outage": 190,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-22": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 16,
+      "outage": 271,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-23": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 41,
+      "outage": 139,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-24": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 100,
+      "outage": 188,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-25": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 64,
+      "outage": 117,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-26": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 130,
+      "outage": 158,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-28": {
+      "source": "logs",
+      "ok": 0,
+      "degraded": 99,
+      "outage": 189,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-01": {
+      "ok": 82,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 20155,
+      "lat_n": 82
+    },
+    "2026-12-02": {
+      "ok": 193,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 50474,
+      "lat_n": 193
+    },
+    "2026-12-03": {
+      "ok": 265,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 67724,
+      "lat_n": 266
+    },
+    "2026-12-04": {
+      "ok": 264,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 69267,
+      "lat_n": 264
+    },
+    "2026-12-05": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 65130,
+      "lat_n": 265
+    },
+    "2026-12-06": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 65151,
+      "lat_n": 266
+    },
+    "2026-12-07": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 68585,
+      "lat_n": 265
+    },
+    "2026-12-08": {
+      "ok": 263,
+      "degraded": 3,
+      "outage": 0,
+      "lat_sum": 81793,
+      "lat_n": 266
+    },
+    "2026-12-09": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 67415,
+      "lat_n": 268
+    },
+    "2026-12-10": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 66512,
+      "lat_n": 266
+    },
+    "2026-12-11": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 64376,
+      "lat_n": 268
+    },
+    "2026-12-12": {
+      "ok": 153,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 38835,
+      "lat_n": 153
+    }
+  },
+  "portal": {
+    "2026-11-29": {
+      "ok": 3,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 6505,
+      "lat_n": 3
+    },
+    "2026-11-30": {
+      "ok": 116,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 76931,
+      "lat_n": 116
+    },
+    "2026-10-01": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-06": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-11": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-13": {
+      "source": "logs",
+      "ok": 285,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-15": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-22": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-26": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-28": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-30": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-01": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-03": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-06": {
+      "source": "logs",
+      "ok": 285,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-08": {
+      "source": "logs",
+      "ok": 286,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-10": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-12": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-17": {
+      "source": "logs",
+      "ok": 183,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-20": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-22": {
+      "source": "logs",
+      "ok": 287,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-24": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-26": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-28": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-01": {
+      "ok": 82,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 45763,
+      "lat_n": 82
+    },
+    "2026-12-02": {
+      "ok": 193,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 114463,
+      "lat_n": 193
+    },
+    "2026-12-03": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 157014,
+      "lat_n": 266
+    },
+    "2026-12-04": {
+      "ok": 263,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 154188,
+      "lat_n": 263
+    },
+    "2026-12-05": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 149245,
+      "lat_n": 265
+    },
+    "2026-12-06": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 148903,
+      "lat_n": 266
+    },
+    "2026-12-07": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 155796,
+      "lat_n": 265
+    },
+    "2026-12-08": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 155175,
+      "lat_n": 266
+    },
+    "2026-12-09": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 145741,
+      "lat_n": 268
+    },
+    "2026-12-10": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 150745,
+      "lat_n": 266
+    },
+    "2026-12-11": {
+      "ok": 261,
+      "degraded": 2,
+      "outage": 5,
+      "lat_sum": 161679,
+      "lat_n": 263
+    },
+    "2026-12-12": {
+      "ok": 153,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 76657,
+      "lat_n": 153
+    }
+  },
+  "sandbox": {
+    "2026-11-29": {
+      "ok": 3,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 4987,
+      "lat_n": 3
+    },
+    "2026-11-30": {
+      "ok": 116,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 58299,
+      "lat_n": 116
+    },
+    "2026-10-01": {
+      "source": "logs",
+      "ok": 159,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-06": {
+      "source": "logs",
+      "ok": 154,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-11": {
+      "source": "logs",
+      "ok": 151,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-13": {
+      "source": "logs",
+      "ok": 147,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-15": {
+      "source": "logs",
+      "ok": 145,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-22": {
+      "source": "logs",
+      "ok": 149,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-26": {
+      "source": "logs",
+      "ok": 146,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-28": {
+      "source": "logs",
+      "ok": 148,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-10-30": {
+      "source": "logs",
+      "ok": 148,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-01": {
+      "source": "logs",
+      "ok": 150,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-03": {
+      "source": "logs",
+      "ok": 149,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-06": {
+      "source": "logs",
+      "ok": 144,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-08": {
+      "source": "logs",
+      "ok": 144,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-10": {
+      "source": "logs",
+      "ok": 143,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-12": {
+      "source": "logs",
+      "ok": 155,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-17": {
+      "source": "logs",
+      "ok": 93,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-20": {
+      "source": "logs",
+      "ok": 175,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-22": {
+      "source": "logs",
+      "ok": 178,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-24": {
+      "source": "logs",
+      "ok": 147,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-26": {
+      "source": "logs",
+      "ok": 151,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-11-28": {
+      "source": "logs",
+      "ok": 288,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-01": {
+      "ok": 82,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 36427,
+      "lat_n": 82
+    },
+    "2026-12-02": {
+      "ok": 193,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 86840,
+      "lat_n": 193
+    },
+    "2026-12-03": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 119215,
+      "lat_n": 266
+    },
+    "2026-12-04": {
+      "ok": 263,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 116913,
+      "lat_n": 264
+    },
+    "2026-12-05": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 109996,
+      "lat_n": 265
+    },
+    "2026-12-06": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 107737,
+      "lat_n": 266
+    },
+    "2026-12-07": {
+      "ok": 265,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 115432,
+      "lat_n": 265
+    },
+    "2026-12-08": {
+      "ok": 265,
+      "degraded": 1,
+      "outage": 0,
+      "lat_sum": 116060,
+      "lat_n": 266
+    },
+    "2026-12-09": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 116989,
+      "lat_n": 268
+    },
+    "2026-12-10": {
+      "ok": 266,
+      "degraded": 0,
+      "outage": 1,
+      "lat_sum": 115624,
+      "lat_n": 266
+    },
+    "2026-12-11": {
+      "ok": 268,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 114728,
+      "lat_n": 268
+    },
+    "2026-12-12": {
+      "ok": 153,
+      "degraded": 0,
+      "outage": 0,
+      "lat_sum": 65992,
+      "lat_n": 153
+    }
+  },
+  "invoice-flow": {
+    "2026-12-09": {
+      "ok": 0,
+      "degraded": 0,
+      "outage": 92,
+      "lat_sum": 0,
+      "lat_n": 0
+    },
+    "2026-12-10": {
+      "ok": 0,
+      "degraded": 0,
+      "outage": 113,
+      "lat_sum": 0,
+      "lat_n": 0
+    }
+  }
+}
