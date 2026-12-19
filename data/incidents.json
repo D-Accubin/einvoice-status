@@ -1,0 +1,78 @@
+[
+  {
+    "id": "auto-taxid-verification-202612150326",
+    "component": "taxid-verification",
+    "title": "TIN / Tax ID verification: service disruption",
+    "status": "resolved",
+    "auto": true,
+    "started_at": "2026-12-15T03:26:04.546Z",
+    "resolved_at": "2026-12-15T04:20:24.208Z",
+    "updates": [
+      {
+        "at": "2026-12-15T04:20:24.208Z",
+        "body": "TIN / Tax ID verification is operating normally."
+      },
+      {
+        "at": "2026-12-15T03:26:04.546Z",
+        "body": "Some requests to TIN / Tax ID verification may not complete as expected. We are working to restore normal service."
+      }
+    ]
+  },
+  {
+    "id": "auto-platform-api-202612150326",
+    "component": "platform-api",
+    "title": "Login, OTP and enablement: service disruption",
+    "status": "resolved",
+    "auto": true,
+    "started_at": "2026-12-15T03:26:04.546Z",
+    "resolved_at": "2026-12-15T04:20:24.208Z",
+    "updates": [
+      {
+        "at": "2026-12-15T04:20:24.208Z",
+        "body": "Login, OTP and enablement is operating normally."
+      },
+      {
+        "at": "2026-12-15T03:26:04.546Z",
+        "body": "Some requests to Login, OTP and enablement may not complete as expected. We are working to restore normal service."
+      }
+    ]
+  },
+  {
+    "id": "auto-taxid-verification-202612132037",
+    "component": "taxid-verification",
+    "title": "TIN / Tax ID verification: service disruption",
+    "status": "resolved",
+    "auto": true,
+    "started_at": "2026-12-13T20:37:12.806Z",
+    "resolved_at": "2026-12-13T20:43:12.767Z",
+    "updates": [
+      {
+        "at": "2026-12-13T20:43:12.767Z",
+        "body": "TIN / Tax ID verification is operating normally."
+      },
+      {
+        "at": "2026-12-13T20:37:12.806Z",
+        "body": "Some requests to TIN / Tax ID verification may not complete as expected. We are working to restore normal service."
+      }
+    ]
+  },
+  {
+    "id": "auto-platform-api-202612132037",
+    "component": "platform-api",
+    "title": "Login, OTP and enablement: service disruption",
+    "status": "resolved",
+    "auto": true,
+    "started_at": "2026-12-13T20:37:12.806Z",
+    "resolved_at": "2026-12-13T20:43:12.767Z",
+    "updates": [
+      {
+        "at": "2026-12-13T20:43:12.767Z",
+        "body": "Login, OTP and enablement is operating normally."
+      },
+      {
+        "at": "2026-12-13T20:37:12.806Z",
+        "body": "Some requests to Login, OTP and enablement may not complete as expected. We are working to restore normal service."
+      }
+    ]
+  }
+]
